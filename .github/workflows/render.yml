@@ -21,13 +21,14 @@ jobs:
           gdown 1pS1GQnK7DZ8C2NJ2GgTvesWOLqkvahAi -O flight5390_all_in_one.zip
           unzip -q -o flight5390_all_in_one.zip -d studio
           cd studio
+          sed -i 's/fx\.ink\.dispose()/fx.ink?.dispose?.()/g; s/fx\.lens\.dispose()/fx.lens?.dispose?.()/g; s/fx\.ao\.dispose()/fx.ao?.dispose?.()/g' src/engine/render/Video.tsx
           npm install
 
       - name: Render 3D Video
         run: |
           cd studio
           mkdir -p out
-          VIDEO=03_flight5390 npx remotion render src/index.ts Video out/flight5390.mp4 --gl=swangle --concurrency=2 || VIDEO=03_flight5390 npx remotion render src/index.ts Video out/flight5390.mp4 --gl=angle --concurrency=2
+          VIDEO=03_flight5390 npx remotion render src/index.ts Video out/flight5390.mp4 --gl=swangle --concurrency=2
 
       - name: Upload MP4
         uses: actions/upload-artifact@v4
