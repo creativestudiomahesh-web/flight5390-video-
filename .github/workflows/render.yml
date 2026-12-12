@@ -15,8 +15,10 @@ jobs:
         with:
           node-version: 20
 
-      - name: Unpack and Install
+      - name: Download, Unpack and Install
         run: |
+          pip install -q gdown
+          gdown 1pS1GQnK7DZ8C2NJ2GgTvesWOLqkvahAi -O flight5390_all_in_one.zip
           unzip -q -o flight5390_all_in_one.zip -d studio
           cd studio
           npm install
